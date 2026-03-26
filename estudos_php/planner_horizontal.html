@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Planner Semanal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI', Arial, sans-serif;
+background:#f5f0e7;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-size:3.5em;
+color:#b8a99a;
+letter-spacing:4px;
+font-weight:300;
+margin-bottom:20px;
+}
+
+.page{
+width:100%;
+max-width:1200px;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+th{
+padding:15px;
+font-size:18px;
+}
+
+td{
+border:1px solid #eee;
+height:60px;
+padding:6px;
+}
+
+.time{
+background:#faf4ed;
+text-align:center;
+width:80px;
+font-size:14px;
+}
+
+.seg{background:#fdeff2;}
+.ter{background:#fff9e6;}
+.qua{background:#e8f4fd;}
+.qui{background:#fcf1e2;}
+.sex{background:#f3eaff;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Planner Semanal</h1>
+
+<div class="page">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Horário</th>
+<th class="seg">Segunda</th>
+<th class="ter">Terça</th>
+<th class="qua">Quarta</th>
+<th class="qui">Quinta</th>
+<th class="sex">Sexta</th>
+</tr>
+
+</thead>
+
+<tbody id="tabela"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function gerarTabela(){
+
+let tabela="";
+let hora=4;
+let minuto=0;
+
+for(let i=0;i<39;i++){
+
+let h=String(hora).padStart(2,"0");
+let m=String(minuto).padStart(2,"0");
+
+let horario = `${h}:${m}`;
+
+if(
+horario === "04:30" ||
+horario === "05:00" ||
+horario === "05:30" ||
+horario === "06:00"
+){
+
+minuto += 30;
+
+if(minuto == 60){
+minuto = 0;
+hora++;
+}
+
+continue;
+
+}
+
+tabela += "<tr>";
+
+tabela += `<td class="time">${horario}</td>`;
+
+for(let c=0;c<5;c++){
+
+tabela += `<td contenteditable="true"></td>`;
+
+}
+
+tabela += "</tr>";
+
+minuto += 30;
+
+if(minuto == 60){
+minuto = 0;
+hora++;
+}
+
+}
+
+document.getElementById("tabela").innerHTML = tabela;
+
+}
+
+gerarTabela();
+
+</script>
+
+</body>
+</html>
